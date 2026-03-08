@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Us | Marriage Catalyst</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">Marriage Catalyst <small>ESTABLISHED 2024</small></a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="nav-menu" id="navMenu">
+      <div class="menu-header"><span id="closeMenu" style="font-size:30px;cursor:pointer;">&times;</span></div>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Our Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="book.html" class="menu-cta">Book a Session</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container section">
+  <div class="badge">OUR STORY</div>
+  <h1 class="h-title">Dedicated to Strengthening Bonds</h1>
+  <div class="card" style="margin-top:30px;">
+    <p>At **Marriage Catalyst**, we believe every relationship has the potential for restoration. Our mission is to provide professional, accessible, and confidential online therapy for couples worldwide.</p>
+    <p>Founded in 2024, we have helped hundreds of couples navigate the complexities of communication, trust, and intimacy from the safety of their own homes.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container text-center">
+    <p>© 2026 Marriage Catalyst. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
+  const closeMenu = document.getElementById('closeMenu');
+  hamburger.addEventListener('click', () => navMenu.classList.add('active'));
+  closeMenu.addEventListener('click', () => navMenu.classList.remove('active'));
+</script>
+</body>
+</html>

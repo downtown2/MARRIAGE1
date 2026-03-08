@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact Us | Marriage Catalyst</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">Marriage Catalyst <small>ESTABLISHED 2024</small></a>
+    
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="nav-menu" id="navMenu">
+      <div class="menu-header"><span id="closeMenu" style="font-size:30px;cursor:pointer;">&times;</span></div>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Our Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="book.html" class="menu-cta">Book a Session</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container section">
+  <div class="section-header">
+    <div class="badge">GET IN TOUCH</div>
+    <h1 class="h-title">We’re Here to Help</h1>
+    <p style="color:var(--muted);">Have a question before you book? Reach out to us directly.</p>
+  </div>
+
+  <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+    <div class="card text-center">
+      <div class="card-icon">💬</div>
+      <h3>WhatsApp</h3>
+      <p style="margin-bottom:20px;">For quick inquiries and scheduling help.</p>
+      <a href="https://wa.me/2349066411015" class="btn btn-primary" style="display:block; background:#25D366; border:none;">Chat with Us</a>
+    </div>
+
+    <div class="card text-center">
+      <div class="card-icon">✉️</div>
+      <h3>Email</h3>
+      <p style="margin-bottom:20px;">Samuelogheneovo4@gmail.com</p>
+      <a href="mailto:Samuelogheneovo4@gmail.com" class="btn btn-outline" style="display:block;">Send an Email</a>
+    </div>
+
+    <div class="card text-center">
+      <div class="card-icon">🕒</div>
+      <h3>Support Hours</h3>
+      <p>Monday - Friday<br>9:00 AM - 8:00 PM</p>
+      <p>Saturday<br>10:00 AM - 4:00 PM</p>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container text-center">
+    <p>© 2026 Marriage Catalyst. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
+  const closeMenu = document.getElementById('closeMenu');
+
+  hamburger.addEventListener('click', () => {
+    navMenu.classList.add('active');
+  });
+
+  closeMenu.addEventListener('click', () => {
+    navMenu.classList.remove('active');
+  });
+</script>
+
+</body>
+</html>

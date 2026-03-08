@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Marriage Catalyst | Professional Online Therapy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">
+      Marriage Catalyst
+      <small>ESTABLISHED 2024</small>
+    </a>
+    
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="nav-menu" id="navMenu">
+      <div class="menu-header">
+        <span id="closeMenu" style="font-size: 30px; cursor: pointer;">&times;</span>
+      </div>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Our Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="book.html" class="menu-cta">Book a Session</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <span class="badge">SECURE & CONFIDENTIAL</span>
+      <h1 class="h-title">Heal your marriage from the comfort of your home.</h1>
+      <p class="hero-subtitle">Professional relationship guidance to help you rebuild trust, improve communication, and find joy again.</p>
+      <div class="hero-btns">
+        <a href="book.html" class="btn btn-primary">Book Your Session</a>
+        <a href="services.html" class="btn btn-outline">Our Services</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Why Choose Marriage Catalyst?</h2>
+      <p>We provide a modern approach to traditional therapy.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Total Privacy</h3>
+        <p>All sessions are conducted via secure, end-to-end encrypted video calls for your peace of mind.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💡</div>
+        <h3>Practical Tools</h3>
+        <p>We don't just talk; we give you actionable exercises to improve your communication immediately.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h3>Expert Guidance</h3>
+        <p>Work with a specialist who understands the nuances of modern marriage and relationship dynamics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-banner">
+  <div class="container text-center">
+    <h2>Ready to restore your connection?</h2>
+    <p>Your first step towards a healthier marriage starts with a single click.</p>
+    <a href="book.html" class="btn btn-primary btn-large">Schedule Your Intake Form</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 style="color:white">Marriage Catalyst</h3>
+        <p>Helping couples thrive since 2024.</p>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Marriage Catalyst. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
+  const closeMenu = document.getElementById('closeMenu');
+
+  hamburger.addEventListener('click', () => {
+    navMenu.classList.add('active');
+  });
+
+  closeMenu.addEventListener('click', () => {
+    navMenu.classList.remove('active');
+  });
+
+  // Close menu if a link is clicked
+  document.querySelectorAll('.nav-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('active');
+    });
+  });
+</script>
+
+</body>
+</html>

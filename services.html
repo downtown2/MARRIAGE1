@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Our Services | Marriage Catalyst</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">Marriage Catalyst <small>ESTABLISHED 2024</small></a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="nav-menu" id="navMenu">
+      <div class="menu-header"><span id="closeMenu" style="font-size:30px;cursor:pointer;">&times;</span></div>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Our Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="book.html" class="menu-cta">Book a Session</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container section">
+  <div class="section-header">
+    <div class="badge">WHAT WE OFFER</div>
+    <h2>Specialized Counseling Services</h2>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <h3>Couples Therapy</h3>
+      <p>Resolve conflicts and rebuild trust through guided communication exercises.</p>
+      <a href="book.html" class="btn btn-outline" style="display:block;margin-top:20px;">Book Now</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">💍</div>
+      <h3>Pre-Marital Counseling</h3>
+      <p>Build a strong foundation before saying "I Do" with our structured program.</p>
+      <a href="book.html" class="btn btn-outline" style="display:block;margin-top:20px;">Book Now</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌿</div>
+      <h3>Relationship Coaching</h3>
+      <p>Goal-oriented sessions for couples looking to enhance their existing bond.</p>
+      <a href="book.html" class="btn btn-outline" style="display:block;margin-top:20px;">Book Now</a>
+    </div>
+  </div>
+</main>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
+  hamburger.addEventListener('click', () => navMenu.classList.add('active'));
+  document.getElementById('closeMenu').addEventListener('click', () => navMenu.classList.remove('active'));
+</script>
+</body>
+</html>

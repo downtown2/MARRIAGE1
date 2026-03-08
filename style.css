@@ -1,0 +1,51 @@
+:root {
+  --brand: #1e40af;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+
+body { margin: 0; font-family: 'Inter', sans-serif; background: #f8fafc; color: var(--text); }
+.container { width: 90%; max-width: 1100px; margin: 0 auto; }
+
+/* NAVIGATION */
+.nav { background: #fff; border-bottom: 1px solid var(--border); height: 70px; display: flex; align-items: center; position: sticky; top: 0; z-index: 1000; }
+.nav-inner { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.brand { text-decoration: none; font-weight: 800; color: var(--brand); font-size: 18px; }
+.hamburger span { display: block; width: 25px; height: 3px; background: var(--text); margin: 5px; border-radius: 2px; }
+
+/* MENU DRAWER */
+.nav-menu { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: #fff; transition: 0.3s; padding: 40px; box-shadow: -5px 0 15px rgba(0,0,0,0.1); z-index: 2000; display: flex; flex-direction: column; }
+.nav-menu.active { right: 0; }
+.nav-menu a { text-decoration: none; color: var(--text); font-weight: 600; margin-bottom: 20px; font-size: 18px; }
+
+/* FORM ELEMENTS */
+.form-label { font-weight: 700; font-size: 14px; margin-bottom: 8px; display: block; color: #1e293b; }
+.form-input { width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 20px; font-family: inherit; font-size: 15px; }
+
+/* RADIO GROUP FOR FOCUS AREA */
+.radio-group { display: flex; flex-direction: column; gap: 10px; }
+.radio-item { padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.radio-item:has(input:checked) { border-color: var(--brand); background: #f0f7ff; font-weight: 600; }
+
+.btn { padding: 16px; border-radius: 12px; font-weight: 700; border: none; cursor: pointer; text-align: center; display: inline-block; }
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-outline { background: #fff; border: 1px solid var(--border); }
+
+/* PROGRESS BAR */
+.progress-bar { height: 6px; background: var(--border); border-radius: 10px; margin-bottom: 30px; }
+.progress-fill { height: 100%; background: var(--brand); width: 33%; border-radius: 10px; transition: 0.4s; }
+
+/* CALENDAR & CLOCK */
+.calendar-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 25px; }
+.calendar-header { display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: 800; }
+.weekday-row { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; color: var(--muted); font-size: 12px; margin-bottom: 10px; font-weight: 700; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.cal-day { aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; }
+.cal-day.selected { background: var(--brand); color: #fff; font-weight: 700; }
+
+.clock-container { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+.time-input-field { width: 100%; padding: 15px; border: 2px solid var(--brand); border-radius: 12px; font-size: 24px; text-align: center; font-weight: 800; color: var(--brand); background: #f0f7ff; }
+
+.step { display: none; }
+.step.active { display: block; }

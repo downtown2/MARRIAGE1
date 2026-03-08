@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Book Session | Marriage Catalyst</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">Marriage Catalyst <small>ESTABLISHED 2024</small></a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="nav-menu" id="navMenu">
+      <div class="menu-header"><span id="closeMenu" style="font-size:30px;cursor:pointer;">&times;</span></div>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Our Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="book.html" class="menu-cta">Book a Session</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container section" style="max-width: 500px;">
+  <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+
+  <form id="intakeForm">
+    <div class="step active" id="s1">
+      <h2 style="color:#1e293b">Relationship Details</h2>
+      <p style="color:#64748b; margin-bottom:25px;">Provide a bit more context for your therapist.</p>
+      
+      <label class="form-label">Relationship Status</label>
+      <select name="status" class="form-input">
+        <option value="Married">Married</option>
+        <option value="Engaged">Engaged / Pre-marital</option>
+        <option value="Dating">Dating / Long-term</option>
+        <option value="Separated">Currently Separated</option>
+      </select>
+
+      <label class="form-label">How long have you been together?</label>
+      <input type="text" id="duration" name="duration" placeholder="e.g., 8 years" class="form-input" required>
+      
+      <label class="form-label">Main area of focus?</label>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="focus" value="Communication" checked> Communication</label>
+        <label class="radio-item"><input type="radio" name="focus" value="Trust/Infidelity"> Trust / Infidelity</label>
+        <label class="radio-item"><input type="radio" name="focus" value="Intimacy"> Intimacy</label>
+        <label class="radio-item"><input type="radio" name="focus" value="Parenting"> Parenting/Family</label>
+      </div>
+
+      <label class="form-label" style="margin-top:20px;">Briefly describe your current challenge</label>
+      <textarea id="concern" name="concern" rows="3" placeholder="What is the biggest hurdle right now?" class="form-input" required></textarea>
+      
+      <button type="button" class="btn btn-primary" style="width:100%;margin-top:25px;" onclick="next(2)">Next: Choose Date & Time</button>
+    </div>
+
+    <div class="step" id="s2">
+      <h2 class="text-center">Set Your Session</h2>
+      
+      <div class="calendar-card">
+        <div class="calendar-header">
+          <span>March 2026</span>
+          <span style="color:#1e40af;">&lt; &nbsp; &gt;</span>
+        </div>
+        <div class="weekday-row">
+          <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+        </div>
+        <div class="calendar-grid" id="calGrid"></div>
+      </div>
+
+      <div class="clock-container">
+        <label class="form-label text-center" style="display:block; margin-bottom:15px;">⏰ Select Exact Time</label>
+        <input type="time" name="desired_time" id="desired_time" class="time-input-field" required>
+      </div>
+
+      <input type="hidden" name="date" id="finalDate">
+
+      <div style="display:flex;gap:15px;margin-top:30px;">
+        <button type="button" class="btn btn-outline" style="flex:1" onclick="next(1)">Back</button>
+        <button type="submit" class="btn btn-primary" style="flex:2">Confirm via WhatsApp</button>
+      </div>
+    </div>
+  </form>
+</main>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
+  hamburger.addEventListener('click', () => navMenu.classList.toggle('active'));
+  document.getElementById('closeMenu').addEventListener('click', () => navMenu.classList.remove('active'));
+
+  function next(n) {
+    if(n === 2 && !document.getElementById('duration').value) {
+      alert("Please complete the details."); return;
+    }
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('s'+n).classList.add('active');
+    document.getElementById('fill').style.width = (n === 1 ? '33%' : '100%');
+    if(n === 2) renderCalendar();
+  }
+
+  function renderCalendar() {
+    const grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+    for(let i=1; i<=31; i++) {
+      const day = document.createElement('div');
+      day.className = 'cal-day';
+      day.innerText = i;
+      day.onclick = () => {
+        document.querySelectorAll('.cal-day').forEach(d => d.classList.remove('selected'));
+        day.classList.add('selected');
+        document.getElementById('finalDate').value = "March " + i + ", 2026";
+      };
+      grid.appendChild(day);
+    }
+  }
+
+  document.getElementById('intakeForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(this).entries());
+    if(!data.date || !data.desired_time) { alert("Please pick a date and time"); return; }
+    
+    const msg = `💍 Booking Request\n\nStatus: ${data.status}\nDuration: ${data.duration}\nFocus: ${data.focus}\nConcern: ${data.concern}\nDate: ${data.date}\nTime: ${data.desired_time}`;
+    window.open(`https://wa.me/2349066411015?text=${encodeURIComponent(msg)}`, "_blank");
+  });
+</script>
+</body>
+</html>
